@@ -144,32 +144,73 @@
   .tcard.dis{opacity:.4;cursor:not-allowed}
   .tcard .tn{font-weight:700;font-size:13px;line-height:1.15}
 
-  /* BRACKET */
+  /* ─── BRACKET ──────────────────────────────────────────────────────────── */
+  :root{--cg:14px;--cln:rgba(255,255,255,.22)}
   .bracket-hint{display:none;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
-  .bracket-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:14px;-webkit-overflow-scrolling:touch}
-  .bracket{display:flex;gap:20px;min-width:760px;align-items:stretch}
-  .round{display:flex;flex-direction:column;justify-content:space-around;min-width:178px;flex:1}
-  .round.r-final{justify-content:center;gap:26px}
-  .rtitle{font-family:'Anton';font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--muted);text-align:center;
-    padding:7px;margin-bottom:6px;border-bottom:1px solid var(--line);position:sticky;top:64px}
-  .match{background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:7px 0;box-shadow:0 8px 18px -12px rgba(0,0,0,.7)}
-  .mt{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;transition:.14s;border-bottom:1px solid var(--line);position:relative}
+  .bracket-scroll{overflow-x:auto;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+  .bracket{display:flex;min-width:1080px;align-items:stretch}
+  .bhl,.bhr{flex:1;display:flex;gap:var(--cg);align-items:stretch}
+  .bhl{margin-right:var(--cg)}
+  .bhr{margin-left:var(--cg)}
+  .bround{display:flex;flex-direction:column;flex:1;min-width:140px;position:relative}
+  .rtitle{font-family:'Anton';font-weight:400;text-transform:uppercase;letter-spacing:.06em;
+    font-size:11px;color:var(--muted);text-align:center;padding:5px 4px;margin-bottom:2px;
+    border-bottom:1px solid var(--line)}
+  .pair{flex:1;display:flex;flex-direction:column;position:relative}
+  .cell{flex:1;display:flex;flex-direction:column;justify-content:center;padding:5px 0;position:relative}
+  .match{background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;
+    box-shadow:0 8px 18px -12px rgba(0,0,0,.7)}
+  .mt{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;transition:.14s;
+    border-bottom:1px solid var(--line);position:relative}
   .mt:last-child{border-bottom:0}
   .mt.empty{cursor:default;color:var(--muted)}
   .mt .flag{width:26px;height:18px;font-size:7px}
   .mt .nm{flex:1;font-weight:700;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mt.empty .nm{font-weight:600;font-style:italic;font-size:11.5px;color:var(--out)}
+  .mt.empty .nm{font-weight:600;font-style:italic;font-size:11px;color:var(--out)}
   .mt:not(.empty):hover{background:var(--surface2)}
   .mt.win{background:rgba(194,255,55,.10)}
   .mt.win .nm{color:var(--brand)}
   .mt.win::after{content:"✓";color:var(--brand);font-weight:900;font-size:12px;flex:none}
   .mt.lose{opacity:.45}
-  .mlabel{font-size:9px;font-weight:800;letter-spacing:.05em;color:var(--out);text-transform:uppercase;padding:3px 10px 0;background:var(--surface)}
+  .mlabel{font-size:9px;font-weight:800;letter-spacing:.05em;color:var(--out);text-transform:uppercase;
+    padding:3px 10px 0;background:var(--surface)}
   .match.final-m{border-color:rgba(255,212,94,.4);box-shadow:0 0 26px -8px rgba(255,212,94,.4)}
   .match.final-m .mt.win{background:rgba(255,212,94,.12)}
   .match.final-m .mt.win .nm{color:var(--gold)}
   .match.final-m .mt.win::after{color:var(--gold)}
   .match.third-m{opacity:.92}
+  /* center (Final + 3.º) */
+  .bcenter{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:152px;gap:10px;padding:0 4px}
+  .bcenter .rtitle{width:100%;border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+    background:var(--surface2);font-size:12px;margin-bottom:0}
+  .bcenter-matches{display:flex;flex-direction:column;gap:10px;width:100%}
+
+  /* LEFT HALF – connectors flow left to right */
+  .bhl .cell::after{
+    content:'';position:absolute;top:calc(50% - .5px);
+    right:calc(-1*var(--cg)/2);width:calc(var(--cg)/2);height:1px;background:var(--cln);pointer-events:none}
+  .bhl .bround:last-child .cell::after{display:none}
+  .bhl .bround:not(:first-child) .cell::before{
+    content:'';position:absolute;top:calc(50% - .5px);
+    left:calc(-1*var(--cg)/2);width:calc(var(--cg)/2);height:1px;background:var(--cln);pointer-events:none}
+  .bhl .pair::after{
+    content:'';position:absolute;top:25%;bottom:25%;
+    right:calc(-1*var(--cg)/2);width:1px;background:var(--cln);pointer-events:none}
+
+  /* RIGHT HALF – connectors flow right to left */
+  .bhr .bround:first-child .cell::after{
+    content:'';position:absolute;top:calc(50% - .5px);
+    right:calc(-1*var(--cg)/2);width:calc(var(--cg)/2);height:1px;background:var(--cln);pointer-events:none}
+  .bhr .bround:not(:first-child) .cell::after{
+    content:'';position:absolute;top:calc(50% - .5px);
+    left:calc(-1*var(--cg)/2);width:calc(var(--cg)/2);height:1px;background:var(--cln);pointer-events:none}
+  .bhr .bround:not(:first-child):not(:last-child) .cell::before{
+    content:'';position:absolute;top:calc(50% - .5px);
+    right:calc(-1*var(--cg)/2);width:calc(var(--cg)/2);height:1px;background:var(--cln);pointer-events:none}
+  .bhr .bround:not(:first-child) .pair::after{
+    content:'';position:absolute;top:25%;bottom:25%;
+    left:calc(-1*var(--cg)/2);width:1px;background:var(--cln);pointer-events:none}
 
   /* CHAMPION */
   .champ{position:relative;border-radius:20px;padding:38px 24px;text-align:center;overflow:hidden;
@@ -196,8 +237,8 @@
     nav{border-radius:16px;gap:3px}
     nav a{padding:8px 11px;font-size:12px}
     .bracket-hint{display:block}
-    .bracket{min-width:680px;gap:14px}
-    .round{min-width:150px}
+    .bracket{min-width:760px}
+    .bround{min-width:110px}
     .toolbar{gap:8px}
   }
 </style>
@@ -468,30 +509,37 @@ function srcLabel(src){
 }
 
 /* ---------- RENDER: grupos ---------- */
+function groupInnerHTML(L){
+  const st = state.standings[L];
+  let html = '<h3><span class="badge">'+L+'</span> Grupo '+L+'</h3>';
+  st.forEach((id,i)=>{
+    const cls = i<2?"q"+(i+1):(i===2?"q3":"q4");
+    const tag = i<2 ? '<span class="tag t-q">Clasifica</span>'
+               : i===2 ? '<span class="tag t-3">3.º</span>'
+               : '<span class="tag t-o">Fuera</span>';
+    html += '<div class="team '+cls+'">'
+          +   '<span class="pos">'+(i+1)+'</span>'
+          +   flagHTML(id)
+          +   '<span class="tname">'+TEAMS[id].n+'</span>'
+          +   tag
+          +   '<span class="arrows">'
+          +     '<button data-act="up" data-g="'+L+'" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Subir">▲</button>'
+          +     '<button data-act="down" data-g="'+L+'" data-i="'+i+'" '+(i===3?"disabled":"")+' aria-label="Bajar">▼</button>'
+          +   '</span>'
+          + '</div>';
+  });
+  return html;
+}
+function renderOneGroup(L){
+  const el = document.getElementById("gcard-"+L);
+  if(el){ el.innerHTML = groupInnerHTML(L); }
+}
 function renderGroups(){
   const wrap = document.getElementById("groups");
   let html="";
   GLETTERS.forEach((L,gi)=>{
-    const st = state.standings[L];
-    html += '<div class="gcard" style="animation-delay:'+(gi*35)+'ms">';
-    html += '<h3><span class="badge">'+L+'</span> Grupo '+L+'</h3>';
-    st.forEach((id,i)=>{
-      const cls = i<2?"q"+(i+1):(i===2?"q3":"q4");
-      let tag = i<2 ? '<span class="tag t-q">Clasifica</span>'
-              : i===2 ? '<span class="tag t-3">3.º</span>'
-              : '<span class="tag t-o">Fuera</span>';
-      html += '<div class="team '+cls+'">'
-            +   '<span class="pos">'+(i+1)+'</span>'
-            +   flagHTML(id)
-            +   '<span class="tname">'+TEAMS[id].n+'</span>'
-            +   tag
-            +   '<span class="arrows">'
-            +     '<button data-act="up" data-g="'+L+'" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Subir">▲</button>'
-            +     '<button data-act="down" data-g="'+L+'" data-i="'+i+'" '+(i===3?"disabled":"")+' aria-label="Bajar">▼</button>'
-            +   '</span>'
-            + '</div>';
-    });
-    html += '</div>';
+    html += '<div class="gcard" id="gcard-'+L+'" style="animation-delay:'+(gi*35)+'ms">'
+          + groupInnerHTML(L) + '</div>';
   });
   wrap.innerHTML = html;
 }
@@ -541,20 +589,64 @@ function matchHTML(m, resolved){
   else if(isThird) label='<div class="mlabel">🥉 Tercer puesto</div>';
   return '<div class="'+cls+'">'+label+teamRow("a")+teamRow("b")+'</div>';
 }
+function pairHTML(ids, resolved){
+  let h='';
+  for(let i=0;i<ids.length;i+=2){
+    h += '<div class="pair">';
+    h += '<div class="cell">'+matchHTML(BY_ID[ids[i]], resolved)+'</div>';
+    if(ids[i+1]) h += '<div class="cell">'+matchHTML(BY_ID[ids[i+1]], resolved)+'</div>';
+    h += '</div>';
+  }
+  return h;
+}
+function singleHTML(id, resolved){
+  return '<div class="cell">'+matchHTML(BY_ID[id], resolved)+'</div>';
+}
 function renderBracket(){
   const resolved = resolve();
   const wrap = document.getElementById("bracket");
-  const order = ["r32","r16","qf","sf","fin"];
-  let html="";
-  order.forEach(rk=>{
-    const ms = BRACKET.filter(m=>m.r===rk);
-    const isFin = rk==="fin";
-    html += '<div class="round'+(isFin?" r-final":"")+'">';
-    html += '<div class="rtitle">'+(isFin?"Final / 3.º":ROUND_TITLES[rk])+'</div>';
-    ms.forEach(m=> html += matchHTML(m, resolved));
-    html += '</div>';
-  });
-  wrap.innerHTML = html;
+  let h='';
+  // ── LEFT HALF (outside→inside: R32→R16→QF→SF) ──────────────────────────
+  h += '<div class="bhl">';
+  // R32 left: 8 matches in 4 pairs
+  h += '<div class="bround"><div class="rtitle">Dieciseisavos</div>';
+  h += pairHTML(['M1','M2','M3','M4','M5','M6','M7','M8'], resolved)+'</div>';
+  // R16 left: 4 matches in 2 pairs
+  h += '<div class="bround"><div class="rtitle">Octavos</div>';
+  h += pairHTML(['O1','O2','O3','O4'], resolved)+'</div>';
+  // QF left: 2 matches in 1 pair
+  h += '<div class="bround"><div class="rtitle">Cuartos</div>';
+  h += pairHTML(['Q1','Q2'], resolved)+'</div>';
+  // SF left: 1 match
+  h += '<div class="bround"><div class="rtitle">Semifinal</div>';
+  h += singleHTML('S1', resolved)+'</div>';
+  h += '</div>'; // end .bhl
+
+  // ── CENTER (Final + 3.º) ─────────────────────────────────────────────────
+  h += '<div class="bcenter">';
+  h += '<div class="rtitle">Final / 3.º</div>';
+  h += '<div class="bcenter-matches">';
+  h += matchHTML(BY_ID['FIN'], resolved);
+  h += matchHTML(BY_ID['TER'], resolved);
+  h += '</div></div>';
+
+  // ── RIGHT HALF (inside→outside: SF→QF→R16→R32) ──────────────────────────
+  h += '<div class="bhr">';
+  // SF right: 1 match
+  h += '<div class="bround"><div class="rtitle">Semifinal</div>';
+  h += singleHTML('S2', resolved)+'</div>';
+  // QF right: 2 matches in 1 pair
+  h += '<div class="bround"><div class="rtitle">Cuartos</div>';
+  h += pairHTML(['Q3','Q4'], resolved)+'</div>';
+  // R16 right: 4 matches in 2 pairs
+  h += '<div class="bround"><div class="rtitle">Octavos</div>';
+  h += pairHTML(['O5','O6','O7','O8'], resolved)+'</div>';
+  // R32 right: 8 matches in 4 pairs
+  h += '<div class="bround"><div class="rtitle">Dieciseisavos</div>';
+  h += pairHTML(['M9','M10','M11','M12','M13','M14','M15','M16'], resolved)+'</div>';
+  h += '</div>'; // end .bhr
+
+  wrap.innerHTML = h;
   return resolved;
 }
 
@@ -571,10 +663,21 @@ function renderChamp(resolved){
     return;
   }
   const runnerUp = fin.winner===fin.a ? fin.b : fin.a;
-  const third = ter.winner;
+  const third   = ter.winner;
+  const fourth  = ter.winner ? (ter.winner===ter.a ? ter.b : ter.a) : null;
+  const medals  = ['🥇','🥈','🥉','4.º'];
+  const labels  = ['Campeón','Subcampeón','Tercer puesto','Cuarto puesto'];
+  const tms     = [champ, runnerUp, third, fourth];
   let podium = '<div class="podium">';
-  podium += '<div class="p"><span class="medal">🥈</span>'+flagHTML(runnerUp)+'<span class="pn">'+(runnerUp?TEAMS[runnerUp].n:"—")+'</span><span class="pr">Subcampeón</span></div>';
-  if(third) podium += '<div class="p"><span class="medal">🥉</span>'+flagHTML(third)+'<span class="pn">'+TEAMS[third].n+'</span><span class="pr">Tercer puesto</span></div>';
+  tms.forEach((id,i)=>{
+    if(!id) return;
+    podium += '<div class="p">'
+      + '<span class="medal">'+medals[i]+'</span>'
+      + flagHTML(id)
+      + '<span class="pn">'+TEAMS[id].n+'</span>'
+      + '<span class="pr">'+labels[i]+'</span>'
+      + '</div>';
+  });
   podium += '</div>';
   el.innerHTML = '<div class="trophy">🏆</div>'
     + '<div class="lbl">Campeón del mundo</div>'
@@ -665,8 +768,13 @@ document.addEventListener("click", (e)=>{
   const act = t.dataset.act;
 
   if(act==="up" || act==="down"){
-    move(t.dataset.g, parseInt(t.dataset.i,10), act==="up"?-1:1);
-    renderAll(); scheduleSave(); return;
+    const grpL = t.dataset.g;
+    move(grpL, parseInt(t.dataset.i,10), act==="up"?-1:1);
+    renderOneGroup(grpL);           // only this card updates — no flicker
+    renderThirds();                 // 3.º of the moved group may change
+    const res = renderBracket();    // re-resolve the bracket
+    renderChamp(res); updateProgress(res);
+    scheduleSave(); return;
   }
   if(act==="third"){
     if(t.classList.contains("dis")) return;
@@ -780,3 +888,4 @@ addEventListener("resize", ()=>{ const cv=document.getElementById("confetti"); c
 </script>
 </body>
 </html>
+
