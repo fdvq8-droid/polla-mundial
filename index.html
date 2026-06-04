@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polla Mundial 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#080b11;
+    --bg2:#0c1019;
+    --surface:#121826;
+    --surface2:#19212f;
+    --surface3:#222c3d;
+    --line:rgba(255,255,255,.075);
+    --line2:rgba(255,255,255,.14);
+    --text:#eef2f8;
+    --muted:#8b95a8;
+    --brand:#c2ff37;
+    --brand2:#9fe61f;
+    --brand-ink:#0a0f05;
+    --gold:#ffd45e;
+    --gold2:#f6b73c;
+    --third:#ffb23e;
+    --cyan:#43e7ff;
+    --out:#586071;
+    --danger:#ff5d6c;
+    --shadow:0 18px 40px -18px rgba(0,0,0,.8);
+    --r:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Manrope',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.45;
+    min-height:100vh;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(900px 500px at 12% -8%, rgba(194,255,55,.10), transparent 60%),
+      radial-gradient(800px 600px at 95% 0%, rgba(67,231,255,.07), transparent 55%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 40%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%);
+    mask-image:radial-gradient(circle at 50% 30%,#000,transparent 80%);
+  }
+  .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 16px 90px}
+
+  /* HEADER */
+  header{padding:46px 0 22px;text-align:center;position:relative}
+  .kicker{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--brand);
+    border:1px solid rgba(194,255,55,.3);background:rgba(194,255,55,.06);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  .kicker .hosts{filter:saturate(1.15);font-size:14px;letter-spacing:0}
+  h1{font-family:'Anton',sans-serif;font-weight:400;line-height:.92;letter-spacing:.01em;
+    font-size:clamp(44px,11vw,104px);text-transform:uppercase;
+    background:linear-gradient(170deg,#ffffff 14%,#d7deea 52%,#8f9ab0 105%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 4px 40px rgba(0,0,0,.4);
+  }
+  h1 .yr{color:transparent;background:linear-gradient(180deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;
+    -webkit-text-stroke:0;filter:drop-shadow(0 0 22px rgba(194,255,55,.35))}
+  .sub{color:var(--muted);max-width:560px;margin:16px auto 0;font-size:15px}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:30;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;
+    padding:12px 8px;margin:26px 0 8px;
+    background:rgba(8,11,17,.72);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow)}
+  nav a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:9px 15px;border-radius:999px;transition:.18s;white-space:nowrap}
+  nav a:hover{color:var(--text);background:var(--surface2)}
+  nav a.on{color:var(--brand-ink);background:linear-gradient(180deg,var(--brand),var(--brand2))}
+
+  /* TOOLBAR */
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;margin:18px 0 4px}
+  .progress{flex:1;min-width:220px}
+  .bar{height:9px;border-radius:999px;background:var(--surface2);overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--brand2),var(--brand) 60%,var(--cyan));transition:width .5s cubic-bezier(.4,0,.2,1)}
+  .progtxt{font-size:12px;color:var(--muted);margin-top:6px;font-weight:600}
+  .progtxt b{color:var(--text)}
+  .actions{display:flex;gap:8px;align-items:center}
+  .save{font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+  .save .dot{width:8px;height:8px;border-radius:50%;background:var(--out);transition:.3s}
+  .save.ok .dot{background:var(--brand);box-shadow:0 0 10px var(--brand)}
+  .save.ok{color:var(--text)}
+  .btn{font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid var(--line2);
+    background:var(--surface2);color:var(--text);transition:.16s;display:inline-flex;align-items:center;gap:7px}
+  .btn:hover{background:var(--surface3);transform:translateY(-1px)}
+  .btn.ghost{background:transparent}
+  .btn.warn:hover{border-color:var(--danger);color:var(--danger)}
+
+  section{margin-top:40px;scroll-margin-top:78px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .sec-head h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(26px,5vw,40px)}
+  .sec-head .num{font-family:'Anton',sans-serif;font-size:clamp(26px,5vw,40px);color:var(--brand);opacity:.9}
+  .sec-head .hint{color:var(--muted);font-size:13.5px;font-weight:600}
+
+  /* GROUPS */
+  .groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .gcard{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(14px);animation:rise .5s forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+  .gcard h3{font-family:'Anton',sans-serif;font-weight:400;font-size:17px;letter-spacing:.08em;text-transform:uppercase;
+    padding:13px 16px;background:var(--surface2);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:9px;color:var(--muted)}
+  .gcard h3 .badge{font-family:'Anton';color:var(--brand-ink);background:var(--brand);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:15px}
+  .team{display:flex;align-items:center;gap:11px;padding:10px 12px;border-bottom:1px solid var(--line);transition:.18s;position:relative}
+  .team:last-child{border-bottom:0}
+  .pos{font-family:'Anton';font-size:15px;width:24px;height:24px;border-radius:6px;display:grid;place-items:center;flex:none;color:#0a0f05;background:var(--out);color:#cdd4e0;background:#2a3344}
+  .team.q1 .pos,.team.q2 .pos{background:linear-gradient(180deg,var(--brand),var(--brand2));color:var(--brand-ink)}
+  .team.q3 .pos{background:linear-gradient(180deg,var(--third),var(--gold2));color:#3a2600}
+  .flag{position:relative;width:34px;height:24px;border-radius:5px;overflow:hidden;flex:none;display:inline-flex;align-items:center;justify-content:center;
+    background:#283242;color:#9aa6ba;font-size:8.5px;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .flag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tname{flex:1;font-weight:700;font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:6px;flex:none}
+  .tag.t-q{color:var(--brand);background:rgba(194,255,55,.12)}
+  .tag.t-3{color:var(--third);background:rgba(255,178,62,.12)}
+  .tag.t-o{color:var(--out);background:rgba(88,96,113,.16)}
+  .team.q4{opacity:.5}
+  .arrows{display:flex;flex-direction:column;gap:2px;flex:none}
+  .arrows button{width:22px;height:15px;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);border-radius:5px;cursor:pointer;
+    display:grid;place-items:center;font-size:9px;line-height:1;transition:.13s;padding:0}
+  .arrows button:hover:not(:disabled){background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+  .arrows button:disabled{opacity:.25;cursor:default}
+
+  /* THIRDS */
+  .thirds-note{background:rgba(255,178,62,.07);border:1px solid rgba(255,178,62,.25);border-radius:var(--r);padding:13px 16px;margin-bottom:18px;
+    font-size:13.5px;color:#f2d9ad;display:flex;gap:11px;align-items:flex-start}
+  .thirds-note .cnt{margin-left:auto;font-family:'Anton';font-size:22px;flex:none;color:var(--third)}
+  .thirds-note .cnt.full{color:var(--brand)}
+  .thirds{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:11px}
+  .tcard{display:flex;align-items:center;gap:10px;padding:11px;border:1.5px solid var(--line);border-radius:11px;background:var(--surface);cursor:pointer;transition:.16s;position:relative;user-select:none}
+  .tcard:hover{border-color:var(--line2);background:var(--surface2)}
+  .tcard .grp{font-family:'Anton';font-size:12px;color:var(--muted);position:absolute;top:7px;right:10px}
+  .tcard.sel{border-color:var(--brand);background:rgba(194,255,55,.08)}
+  .tcard.sel::after{content:"✓";position:absolute;top:6px;right:9px;color:var(--brand);font-weight:900;font-size:13px}
+  .tcard.sel .grp{display:none}
+  .tcard.dis{opacity:.4;cursor:not-allowed}
+  .tcard .tn{font-weight:700;font-size:13px;line-height:1.15}
+
+  /* BRACKET */
+  .bracket-hint{display:none;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:10px}
+  .bracket-scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:14px;-webkit-overflow-scrolling:touch}
+  .bracket{display:flex;gap:20px;min-width:760px;align-items:stretch}
+  .round{display:flex;flex-direction:column;justify-content:space-around;min-width:178px;flex:1}
+  .round.r-final{justify-content:center;gap:26px}
+  .rtitle{font-family:'Anton';font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--muted);text-align:center;
+    padding:7px;margin-bottom:6px;border-bottom:1px solid var(--line);position:sticky;top:64px}
+  .match{background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:7px 0;box-shadow:0 8px 18px -12px rgba(0,0,0,.7)}
+  .mt{display:flex;align-items:center;gap:8px;padding:8px 10px;cursor:pointer;transition:.14s;border-bottom:1px solid var(--line);position:relative}
+  .mt:last-child{border-bottom:0}
+  .mt.empty{cursor:default;color:var(--muted)}
+  .mt .flag{width:26px;height:18px;font-size:7px}
+  .mt .nm{flex:1;font-weight:700;font-size:12.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .mt.empty .nm{font-weight:600;font-style:italic;font-size:11.5px;color:var(--out)}
+  .mt:not(.empty):hover{background:var(--surface2)}
+  .mt.win{background:rgba(194,255,55,.10)}
+  .mt.win .nm{color:var(--brand)}
+  .mt.win::after{content:"✓";color:var(--brand);font-weight:900;font-size:12px;flex:none}
+  .mt.lose{opacity:.45}
+  .mlabel{font-size:9px;font-weight:800;letter-spacing:.05em;color:var(--out);text-transform:uppercase;padding:3px 10px 0;background:var(--surface)}
+  .match.final-m{border-color:rgba(255,212,94,.4);box-shadow:0 0 26px -8px rgba(255,212,94,.4)}
+  .match.final-m .mt.win{background:rgba(255,212,94,.12)}
+  .match.final-m .mt.win .nm{color:var(--gold)}
+  .match.final-m .mt.win::after{color:var(--gold)}
+  .match.third-m{opacity:.92}
+
+  /* CHAMPION */
+  .champ{position:relative;border-radius:20px;padding:38px 24px;text-align:center;overflow:hidden;
+    background:radial-gradient(120% 130% at 50% -10%,rgba(255,212,94,.16),transparent 60%),linear-gradient(180deg,var(--surface),var(--bg2));
+    border:1px solid var(--line)}
+  .champ.lit{border-color:rgba(255,212,94,.45);box-shadow:0 0 60px -20px rgba(255,212,94,.5)}
+  .champ .lbl{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .champ .empty-c{color:var(--muted);font-size:15px;margin-top:8px;font-weight:600}
+  .trophy{font-size:52px;margin-bottom:6px;filter:drop-shadow(0 8px 22px rgba(255,212,94,.5))}
+  .champ .cname{font-family:'Anton';font-weight:400;text-transform:uppercase;font-size:clamp(36px,9vw,72px);line-height:1;margin:8px 0 4px;
+    background:linear-gradient(180deg,#fff,var(--gold) 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .champ .cflag{width:62px;height:44px;border-radius:8px;margin:10px auto 0;box-shadow:0 10px 24px -8px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .podium{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:24px}
+  .podium .p{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:130px}
+  .podium .p .medal{font-size:24px}
+  .podium .p .pn{font-weight:800;font-size:14px}
+  .podium .p .pr{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+  footer{margin-top:46px;padding-top:22px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;line-height:1.7}
+  footer b{color:var(--text)}
+
+  @media (max-width:680px){
+    nav{border-radius:16px;gap:3px}
+    nav a{padding:8px 11px;font-size:12px}
+    .bracket-hint{display:block}
+    .bracket{min-width:680px;gap:14px}
+    .round{min-width:150px}
+    .toolbar{gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="kicker"><span class="hosts">🇨🇦 🇲🇽 🇺🇸</span> · Copa del Mundo · 11 jun – 19 jul</span>
+    <h1>Polla<br>Mundial <span class="yr">2026</span></h1>
+    <p class="sub">Arma tu pronóstico completo: ordena los 12 grupos, elige los 8 mejores terceros y completa la llave hasta coronar al campeón. Se guarda solo — sin anuncios, sin resets.</p>
+  </header>
+
+  <nav id="nav">
+    <a href="#grupos" class="on">Fase de grupos</a>
+    <a href="#terceros">Mejores terceros</a>
+    <a href="#llave">Llave final</a>
+    <a href="#campeon">Campeón</a>
+  </nav>
+
+  <div class="toolbar">
+    <div class="progress">
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="progtxt" id="progTxt"></div>
+    </div>
+    <div class="actions">
+      <span class="save" id="saveBadge"><span class="dot"></span><span id="saveTxt">Guardando…</span></span>
+      <button class="btn ghost" id="randomBtn" title="Llenar al azar">🎲 Aleatorio</button>
+      <button class="btn ghost" id="printBtn" title="Imprimir o guardar PDF">🖨️ PDF</button>
+      <button class="btn ghost warn" id="resetBtn" title="Borrar todo">↺ Reiniciar</button>
+    </div>
+  </div>
+
+  <section id="grupos">
+    <div class="sec-head">
+      <span class="num">01</span><h2>Fase de grupos</h2>
+      <span class="hint">Usa las flechas para ordenar. 1.º y 2.º clasifican directo · el 3.º entra al repechaje de terceros.</span>
+    </div>
+    <div class="groups" id="groups"></div>
+  </section>
+
+  <section id="terceros">
+    <div class="sec-head">
+      <span class="num">02</span><h2>Mejores terceros</h2>
+      <span class="hint">Clasifican 8 de los 12 terceros de cada grupo. Elige los tuyos.</span>
+    </div>
+    <div class="thirds-note">
+      <span>👉</span>
+      <span>De los 12 equipos que pronosticaste en 3.º lugar, <b>8 avanzan</b> a los dieciseisavos. Selecciona los que crees más fuertes.</span>
+      <span class="cnt" id="thirdsCnt">0/8</span>
+    </div>
+    <div class="thirds" id="thirds"></div>
+  </section>
+
+  <section id="llave">
+    <div class="sec-head">
+      <span class="num">03</span><h2>Llave final</h2>
+      <span class="hint">Toca al ganador de cada cruce para que avance.</span>
+    </div>
+    <p class="bracket-hint">← Desliza para ver toda la llave →</p>
+    <div class="bracket-scroll">
+      <div class="bracket" id="bracket"></div>
+    </div>
+  </section>
+
+  <section id="campeon">
+    <div class="sec-head">
+      <span class="num">04</span><h2>El campeón</h2>
+    </div>
+    <div class="champ" id="champ"></div>
+  </section>
+
+  <footer>
+    <b>Polla Mundial 2026</b> · Herramienta para fans, no oficial de la FIFA ni de Olé. Grupos según el sorteo final (Washington, dic 2025), con los repechajes ya resueltos.<br>
+    La llave sigue el cuadro oficial del Mundial 2026: posiciones de 1.º y 2.º y los grupos elegibles de cada tercero. El slot exacto de cada tercero depende de cuáles 8 clasifiquen y se asigna automáticamente.
+  </footer>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+"use strict";
+
+/* ---------- DATOS ---------- */
+const TEAMS = {
+  MEX:{n:"México",c:"mx"}, KOR:{n:"Corea del Sur",c:"kr"}, RSA:{n:"Sudáfrica",c:"za"}, CZE:{n:"Chequia",c:"cz"},
+  CAN:{n:"Canadá",c:"ca"}, SUI:{n:"Suiza",c:"ch"}, QAT:{n:"Catar",c:"qa"}, BIH:{n:"Bosnia",c:"ba"},
+  BRA:{n:"Brasil",c:"br"}, MAR:{n:"Marruecos",c:"ma"}, SCO:{n:"Escocia",c:"gb-sct"}, HAI:{n:"Haití",c:"ht"},
+  USA:{n:"Estados Unidos",c:"us"}, PAR:{n:"Paraguay",c:"py"}, AUS:{n:"Australia",c:"au"}, TUR:{n:"Turquía",c:"tr"},
+  GER:{n:"Alemania",c:"de"}, ECU:{n:"Ecuador",c:"ec"}, CIV:{n:"Costa de Marfil",c:"ci"}, CUW:{n:"Curazao",c:"cw"},
+  NED:{n:"Países Bajos",c:"nl"}, JPN:{n:"Japón",c:"jp"}, TUN:{n:"Túnez",c:"tn"}, SWE:{n:"Suecia",c:"se"},
+  BEL:{n:"Bélgica",c:"be"}, IRN:{n:"Irán",c:"ir"}, EGY:{n:"Egipto",c:"eg"}, NZL:{n:"Nueva Zelanda",c:"nz"},
+  ESP:{n:"España",c:"es"}, URU:{n:"Uruguay",c:"uy"}, KSA:{n:"Arabia Saudita",c:"sa"}, CPV:{n:"Cabo Verde",c:"cv"},
+  FRA:{n:"Francia",c:"fr"}, SEN:{n:"Senegal",c:"sn"}, NOR:{n:"Noruega",c:"no"}, IRQ:{n:"Irak",c:"iq"},
+  ARG:{n:"Argentina",c:"ar"}, AUT:{n:"Austria",c:"at"}, ALG:{n:"Argelia",c:"dz"}, JOR:{n:"Jordania",c:"jo"},
+  POR:{n:"Portugal",c:"pt"}, COL:{n:"Colombia",c:"co"}, UZB:{n:"Uzbekistán",c:"uz"}, COD:{n:"RD del Congo",c:"cd"},
+  ENG:{n:"Inglaterra",c:"gb-eng"}, CRO:{n:"Croacia",c:"hr"}, PAN:{n:"Panamá",c:"pa"}, GHA:{n:"Ghana",c:"gh"}
+};
+const GROUP_DEF = {
+  A:["MEX","KOR","RSA","CZE"], B:["CAN","SUI","QAT","BIH"], C:["BRA","MAR","SCO","HAI"],
+  D:["USA","PAR","AUS","TUR"], E:["GER","ECU","CIV","CUW"], F:["NED","JPN","TUN","SWE"],
+  G:["BEL","IRN","EGY","NZL"], H:["ESP","URU","KSA","CPV"], I:["FRA","SEN","NOR","IRQ"],
+  J:["ARG","AUT","ALG","JOR"], K:["POR","COL","UZB","COD"], L:["ENG","CRO","PAN","GHA"]
+};
+const GLETTERS = Object.keys(GROUP_DEF);
+
+/* fuente: g=grupo(pos 0/1/2), 3=tercero(slot 0-7), w=ganador match, l=perdedor match */
+const g=(grp,pos)=>({t:"g",grp,pos});
+const th=(k)=>({t:"3",k});
+const w=(m)=>({t:"w",m});
+const l=(m)=>({t:"l",m});
+
+/* Los 8 slots para los mejores terceros, con los grupos elegibles de cada posición
+   y el 1.º de grupo al que enfrentan, según el cuadro oficial del Mundial 2026.
+   (Cada slot excluye al grupo de su rival, así nunca hay revancha del mismo grupo.) */
+const THIRD_SLOTS = [
+  {opp:"E", elig:["A","B","C","D","F"]},  // th0  → 1E
+  {opp:"I", elig:["C","D","F","G","H"]},  // th1  → 1I
+  {opp:"D", elig:["B","E","F","I","J"]},  // th2  → 1D
+  {opp:"G", elig:["A","E","H","I","J"]},  // th3  → 1G
+  {opp:"A", elig:["C","E","F","H","I"]},  // th4  → 1A
+  {opp:"L", elig:["E","H","I","J","K"]},  // th5  → 1L
+  {opp:"B", elig:["E","F","G","I","J"]},  // th6  → 1B
+  {opp:"K", elig:["D","E","I","J","L"]}   // th7  → 1K
+];
+const THIRD_LABEL = THIRD_SLOTS.map(s=>"3.º "+s.elig.join("/"));
+
+/* Cuadro oficial del Mundial 2026 (32 cruces).
+   Top-2 de cada grupo (24) + 8 mejores terceros = 32 equipos en dieciseisavos.
+   Mitad izquierda: M1-M8 · mitad derecha: M9-M16. */
+const BRACKET = [
+  // ----- Dieciseisavos · mitad izquierda -----
+  {id:"M1",  r:"r32", a:g("E",0), b:th(0)},      // 1E vs 3.º (A/B/C/D/F)
+  {id:"M2",  r:"r32", a:g("I",0), b:th(1)},      // 1I vs 3.º (C/D/F/G/H)
+  {id:"M3",  r:"r32", a:g("A",1), b:g("B",1)},   // 2A vs 2B
+  {id:"M4",  r:"r32", a:g("F",0), b:g("C",1)},   // 1F vs 2C
+  {id:"M5",  r:"r32", a:g("K",1), b:g("L",1)},   // 2K vs 2L
+  {id:"M6",  r:"r32", a:g("H",0), b:g("J",1)},   // 1H vs 2J
+  {id:"M7",  r:"r32", a:g("D",0), b:th(2)},      // 1D vs 3.º (B/E/F/I/J)
+  {id:"M8",  r:"r32", a:g("G",0), b:th(3)},      // 1G vs 3.º (A/E/H/I/J)
+  // ----- Dieciseisavos · mitad derecha -----
+  {id:"M9",  r:"r32", a:g("C",0), b:g("F",1)},   // 1C vs 2F
+  {id:"M10", r:"r32", a:g("E",1), b:g("I",1)},   // 2E vs 2I
+  {id:"M11", r:"r32", a:g("A",0), b:th(4)},      // 1A vs 3.º (C/E/F/H/I)
+  {id:"M12", r:"r32", a:g("L",0), b:th(5)},      // 1L vs 3.º (E/H/I/J/K)
+  {id:"M13", r:"r32", a:g("J",0), b:g("H",1)},   // 1J vs 2H
+  {id:"M14", r:"r32", a:g("D",1), b:g("G",1)},   // 2D vs 2G
+  {id:"M15", r:"r32", a:g("B",0), b:th(6)},      // 1B vs 3.º (E/F/G/I/J)
+  {id:"M16", r:"r32", a:g("K",0), b:th(7)},      // 1K vs 3.º (D/E/I/J/L)
+  // ----- Octavos (8) -----
+  {id:"O1", r:"r16", a:w("M1"),  b:w("M2")},
+  {id:"O2", r:"r16", a:w("M3"),  b:w("M4")},
+  {id:"O3", r:"r16", a:w("M5"),  b:w("M6")},
+  {id:"O4", r:"r16", a:w("M7"),  b:w("M8")},
+  {id:"O5", r:"r16", a:w("M9"),  b:w("M10")},
+  {id:"O6", r:"r16", a:w("M11"), b:w("M12")},
+  {id:"O7", r:"r16", a:w("M13"), b:w("M14")},
+  {id:"O8", r:"r16", a:w("M15"), b:w("M16")},
+  // ----- Cuartos (4) -----
+  {id:"Q1", r:"qf", a:w("O1"), b:w("O2")},
+  {id:"Q2", r:"qf", a:w("O3"), b:w("O4")},
+  {id:"Q3", r:"qf", a:w("O5"), b:w("O6")},
+  {id:"Q4", r:"qf", a:w("O7"), b:w("O8")},
+  // ----- Semifinales (2) -----
+  {id:"S1", r:"sf", a:w("Q1"), b:w("Q2")},
+  {id:"S2", r:"sf", a:w("Q3"), b:w("Q4")},
+  // ----- Final y 3.º puesto -----
+  {id:"FIN", r:"fin", a:w("S1"), b:w("S2")},
+  {id:"TER", r:"fin", a:l("S1"), b:l("S2")}
+];
+const BY_ID = {}; BRACKET.forEach(m=>BY_ID[m.id]=m);
+const ROUND_TITLES = {r32:"Dieciseisavos", r16:"Octavos", qf:"Cuartos", sf:"Semifinal", fin:""};
+const M_SHORT = {};
+BRACKET.forEach(m=>{ const map={r32:"16avos",r16:"Octavos",qf:"Cuartos",sf:"Semi",fin:"Final"}; M_SHORT[m.id]=map[m.r]; });
+
+/* ---------- ESTADO ---------- */
+const KEY = "pollaMundial2026_v3";
+let state = null;
+function freshState(){
+  const st = {standings:{}, thirds:[], picks:{}};
+  GLETTERS.forEach(L=> st.standings[L] = GROUP_DEF[L].slice());
+  return st;
+}
+function validState(s){
+  if(!s || typeof s!=="object") return false;
+  if(!s.standings || !s.thirds || !s.picks) return false;
+  for(const L of GLETTERS){
+    const arr = s.standings[L];
+    if(!Array.isArray(arr) || arr.length!==4) return false;
+    const want = GROUP_DEF[L].slice().sort().join();
+    if(arr.slice().sort().join()!==want) return false;
+  }
+  if(!Array.isArray(s.thirds)) return false;
+  return true;
+}
+
+/* ---------- TERCEROS: asignación a slots (matching con las restricciones FIFA) ----------
+   Cada slot acepta sólo a terceros de los grupos de su lista 'elig'. Asignamos los 8
+   terceros elegidos a slots válidos mediante backtracking, empezando por el grupo más
+   restringido. Así la llave siempre queda consistente con el cuadro oficial. */
+function thirdEligSlots(L){
+  const out=[]; THIRD_SLOTS.forEach((s,i)=>{ if(s.elig.includes(L)) out.push(i); });
+  return out;
+}
+function thirdSlots(){
+  let chosen=[];
+  for(const L of state.thirds){
+    if(GLETTERS.includes(L) && !chosen.includes(L)) chosen.push(L);
+    if(chosen.length>=8) break;
+  }
+  const slots=[null,null,null,null,null,null,null,null];
+  if(chosen.length===0) return slots;
+  const order = chosen.slice().sort((a,b)=>thirdEligSlots(a).length - thirdEligSlots(b).length);
+  const used = new Array(8).fill(false);
+  function bt(i){
+    if(i>=order.length) return true;
+    const L=order[i];
+    for(const si of thirdEligSlots(L)){
+      if(used[si]) continue;
+      used[si]=true; slots[si]=L;
+      if(bt(i+1)) return true;
+      used[si]=false; slots[si]=null;
+    }
+    return false;
+  }
+  if(bt(0)) return slots;
+  // Fallback permisivo: si no existiera matching perfecto, llenar slots libres en orden.
+  for(let k=0;k<8;k++) slots[k]=null;
+  let j=0; for(const L of chosen){ if(j<8){ slots[j]=L; j++; } }
+  return slots;
+}
+
+/* ---------- RESOLVER LA LLAVE ---------- */
+function srcTeam(src, resolved, slots){
+  if(!src) return null;
+  if(src.t==="g"){ const st=state.standings[src.grp]; return st?st[src.pos]:null; }
+  if(src.t==="3"){ const L=slots[src.k]; if(!L) return null; const st=state.standings[L]; return st?st[2]:null; }
+  if(src.t==="w"){ const m=resolved[src.m]; return m?m.winner:null; }
+  if(src.t==="l"){ const m=resolved[src.m]; if(!m||!m.winner||!m.a||!m.b) return null; return m.winner===m.a?m.b:m.a; }
+  return null;
+}
+function resolve(){
+  const slots = thirdSlots();
+  const resolved = {};
+  for(const m of BRACKET){
+    const a = srcTeam(m.a, resolved, slots);
+    const b = srcTeam(m.b, resolved, slots);
+    let win = state.picks[m.id] || null;
+    if(win && win!==a && win!==b){ delete state.picks[m.id]; win=null; }
+    resolved[m.id] = {a,b,winner:win};
+  }
+  return resolved;
+}
+
+/* ---------- RENDER: helpers ---------- */
+function flagHTML(id, big){
+  if(!id) return "";
+  const t=TEAMS[id];
+  return '<span class="flag">'+id+'<img src="https://flagcdn.com/w80/'+t.c+'.png" srcset="https://flagcdn.com/w160/'+t.c+'.png 2x" alt="" loading="lazy" onerror="this.remove()"></span>';
+}
+function srcLabel(src){
+  if(!src) return "—";
+  if(src.t==="g") return (src.pos===0?"1.º ":"2.º ")+src.grp;
+  if(src.t==="3") return THIRD_LABEL[src.k];
+  if(src.t==="w") return "Gana "+M_SHORT[src.m];
+  if(src.t==="l") return "Pierde "+M_SHORT[src.m];
+  return "—";
+}
+
+/* ---------- RENDER: grupos ---------- */
+function renderGroups(){
+  const wrap = document.getElementById("groups");
+  let html="";
+  GLETTERS.forEach((L,gi)=>{
+    const st = state.standings[L];
+    html += '<div class="gcard" style="animation-delay:'+(gi*35)+'ms">';
+    html += '<h3><span class="badge">'+L+'</span> Grupo '+L+'</h3>';
+    st.forEach((id,i)=>{
+      const cls = i<2?"q"+(i+1):(i===2?"q3":"q4");
+      let tag = i<2 ? '<span class="tag t-q">Clasifica</span>'
+              : i===2 ? '<span class="tag t-3">3.º</span>'
+              : '<span class="tag t-o">Fuera</span>';
+      html += '<div class="team '+cls+'">'
+            +   '<span class="pos">'+(i+1)+'</span>'
+            +   flagHTML(id)
+            +   '<span class="tname">'+TEAMS[id].n+'</span>'
+            +   tag
+            +   '<span class="arrows">'
+            +     '<button data-act="up" data-g="'+L+'" data-i="'+i+'" '+(i===0?"disabled":"")+' aria-label="Subir">▲</button>'
+            +     '<button data-act="down" data-g="'+L+'" data-i="'+i+'" '+(i===3?"disabled":"")+' aria-label="Bajar">▼</button>'
+            +   '</span>'
+            + '</div>';
+    });
+    html += '</div>';
+  });
+  wrap.innerHTML = html;
+}
+
+/* ---------- RENDER: terceros ---------- */
+function renderThirds(){
+  const wrap = document.getElementById("thirds");
+  const sel = state.thirds;
+  const full = sel.length>=8;
+  let html="";
+  GLETTERS.forEach(L=>{
+    const id = state.standings[L][2];
+    const isSel = sel.includes(L);
+    const dis = !isSel && full;
+    html += '<div class="tcard'+(isSel?" sel":"")+(dis?" dis":"")+'" data-act="third" data-g="'+L+'">'
+          +   flagHTML(id)
+          +   '<span class="tn">'+TEAMS[id].n+'</span>'
+          +   '<span class="grp">'+L+'</span>'
+          + '</div>';
+  });
+  wrap.innerHTML = html;
+  const cnt = document.getElementById("thirdsCnt");
+  cnt.textContent = Math.min(sel.length,8)+"/8";
+  cnt.classList.toggle("full", sel.length>=8);
+}
+
+/* ---------- RENDER: llave ---------- */
+function matchHTML(m, resolved){
+  const r = resolved[m.id];
+  const isFinal = m.id==="FIN", isThird = m.id==="TER";
+  function teamRow(slotKey){
+    const id = r[slotKey];
+    const src = m[slotKey];
+    const isWin = r.winner && id && r.winner===id;
+    const isLose = r.winner && id && r.winner!==id;
+    if(!id){
+      return '<div class="mt empty"><span class="flag">··</span><span class="nm">'+srcLabel(src)+'</span></div>';
+    }
+    return '<div class="mt'+(isWin?" win":"")+(isLose?" lose":"")+'" data-act="pick" data-m="'+m.id+'" data-team="'+id+'">'
+         +   flagHTML(id)
+         +   '<span class="nm">'+TEAMS[id].n+'</span>'
+         + '</div>';
+  }
+  let cls="match"+(isFinal?" final-m":"")+(isThird?" third-m":"");
+  let label="";
+  if(isFinal) label='<div class="mlabel" style="color:var(--gold)">🏆 Final</div>';
+  else if(isThird) label='<div class="mlabel">🥉 Tercer puesto</div>';
+  return '<div class="'+cls+'">'+label+teamRow("a")+teamRow("b")+'</div>';
+}
+function renderBracket(){
+  const resolved = resolve();
+  const wrap = document.getElementById("bracket");
+  const order = ["r32","r16","qf","sf","fin"];
+  let html="";
+  order.forEach(rk=>{
+    const ms = BRACKET.filter(m=>m.r===rk);
+    const isFin = rk==="fin";
+    html += '<div class="round'+(isFin?" r-final":"")+'">';
+    html += '<div class="rtitle">'+(isFin?"Final / 3.º":ROUND_TITLES[rk])+'</div>';
+    ms.forEach(m=> html += matchHTML(m, resolved));
+    html += '</div>';
+  });
+  wrap.innerHTML = html;
+  return resolved;
+}
+
+/* ---------- RENDER: campeón ---------- */
+function renderChamp(resolved){
+  const el = document.getElementById("champ");
+  const fin = resolved["FIN"], ter = resolved["TER"];
+  const champ = fin.winner;
+  el.classList.toggle("lit", !!champ);
+  if(!champ){
+    el.innerHTML = '<div class="trophy" style="opacity:.4">🏆</div>'
+      + '<div class="lbl">Campeón del mundo</div>'
+      + '<div class="empty-c">Completa la llave para coronar a tu campeón.</div>';
+    return;
+  }
+  const runnerUp = fin.winner===fin.a ? fin.b : fin.a;
+  const third = ter.winner;
+  let podium = '<div class="podium">';
+  podium += '<div class="p"><span class="medal">🥈</span>'+flagHTML(runnerUp)+'<span class="pn">'+(runnerUp?TEAMS[runnerUp].n:"—")+'</span><span class="pr">Subcampeón</span></div>';
+  if(third) podium += '<div class="p"><span class="medal">🥉</span>'+flagHTML(third)+'<span class="pn">'+TEAMS[third].n+'</span><span class="pr">Tercer puesto</span></div>';
+  podium += '</div>';
+  el.innerHTML = '<div class="trophy">🏆</div>'
+    + '<div class="lbl">Campeón del mundo</div>'
+    + '<div class="cname">'+TEAMS[champ].n+'</div>'
+    + '<img class="cflag" src="https://flagcdn.com/w160/'+TEAMS[champ].c+'.png" alt="" onerror="this.style.display=\'none\'">'
+    + podium;
+}
+
+/* ---------- PROGRESO ---------- */
+function updateProgress(resolved){
+  const total = BRACKET.length; // 32 (16avos 16 + 8vos 8 + 4tos 4 + semis 2 + final 1 + 3.º 1)
+  let decided = 0;
+  BRACKET.forEach(m=>{ if(resolved[m.id].winner) decided++; });
+  const thirdsOk = Math.min(state.thirds.length,8);
+  // pasos totales: terceros (8) + cruces (32) = 40
+  const done = thirdsOk + decided;
+  const max = 8 + total;
+  const pct = Math.round(done/max*100);
+  document.getElementById("progBar").style.width = pct+"%";
+  const champ = resolved["FIN"].winner;
+  let txt;
+  if(champ) txt = '¡Pronóstico completo! Campeón: <b>'+TEAMS[champ].n+'</b> 🏆';
+  else txt = '<b>'+thirdsOk+'/8</b> terceros · <b>'+decided+'/'+total+'</b> cruces decididos';
+  document.getElementById("progTxt").innerHTML = txt;
+}
+
+/* ---------- RENDER GLOBAL ---------- */
+function renderAll(){
+  renderGroups();
+  renderThirds();
+  const resolved = renderBracket();
+  renderChamp(resolved);
+  updateProgress(resolved);
+  return resolved;
+}
+function championOf(){ const r=resolve(); return r["FIN"].winner; }
+
+/* ---------- GUARDADO ---------- */
+let saveTimer=null;
+function setSave(stateStr){
+  const b=document.getElementById("saveBadge"), t=document.getElementById("saveTxt");
+  if(stateStr==="ok"){ b.classList.add("ok"); t.textContent="Guardado"; }
+  else if(stateStr==="saving"){ b.classList.remove("ok"); t.textContent="Guardando…"; }
+  else { b.classList.remove("ok"); t.textContent="No se pudo guardar"; }
+}
+async function doSave(){
+  setSave("saving");
+  try{
+    if(window.storage && window.storage.set){
+      await window.storage.set(KEY, JSON.stringify(state), false);
+      setSave("ok");
+    } else { setSave("ok"); } // sin API igual no rompe
+  }catch(e){ setSave("err"); }
+}
+function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(doSave,350); }
+
+async function loadState(){
+  try{
+    if(window.storage && window.storage.get){
+      const r = await window.storage.get(KEY, false);
+      if(r && r.value){
+        const s = JSON.parse(r.value);
+        if(validState(s)){ state = s; if(!state.picks) state.picks={}; return; }
+      }
+    }
+  }catch(e){ /* no hay datos guardados o error: usar estado nuevo */ }
+  state = freshState();
+}
+
+/* ---------- INTERACCIÓN ---------- */
+function move(L, i, dir){
+  const arr = state.standings[L];
+  const j = i+dir;
+  if(j<0 || j>3) return;
+  [arr[i],arr[j]] = [arr[j],arr[i]];
+  // si cambió quién es 3.º, limpiar de terceros al que ya no lo es
+  state.thirds = state.thirds.filter(g=>GLETTERS.includes(g));
+}
+function toggleThird(L){
+  const idx = state.thirds.indexOf(L);
+  if(idx>=0){ state.thirds.splice(idx,1); }
+  else { if(state.thirds.length>=8) return; state.thirds.push(L); }
+}
+
+document.addEventListener("click", (e)=>{
+  const t = e.target.closest("[data-act]");
+  if(!t) return;
+  const act = t.dataset.act;
+
+  if(act==="up" || act==="down"){
+    move(t.dataset.g, parseInt(t.dataset.i,10), act==="up"?-1:1);
+    renderAll(); scheduleSave(); return;
+  }
+  if(act==="third"){
+    if(t.classList.contains("dis")) return;
+    toggleThird(t.dataset.g);
+    renderAll(); scheduleSave(); return;
+  }
+  if(act==="pick"){
+    const before = championOf();
+    state.picks[t.dataset.m] = t.dataset.team;
+    const resolved = renderAll();
+    scheduleSave();
+    const after = resolved["FIN"].winner;
+    if(after && after!==before) celebrate();
+    return;
+  }
+});
+
+/* nav activo al hacer scroll */
+const navLinks = Array.from(document.querySelectorAll("#nav a"));
+const secs = navLinks.map(a=>document.querySelector(a.getAttribute("href")));
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      const id="#"+en.target.id;
+      navLinks.forEach(a=>a.classList.toggle("on", a.getAttribute("href")===id));
+    }
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>s&&obs.observe(s));
+
+/* botones */
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  if(confirm("¿Borrar todo tu pronóstico y empezar de cero?")){
+    state = freshState();
+    renderAll(); doSave();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+});
+document.getElementById("printBtn").addEventListener("click", ()=> window.print());
+document.getElementById("randomBtn").addEventListener("click", ()=>{
+  // ordenar cada grupo al azar
+  GLETTERS.forEach(L=>{
+    const a = state.standings[L];
+    for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  });
+  // 8 terceros al azar
+  const shuffled = GLETTERS.slice();
+  for(let i=shuffled.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]; }
+  state.thirds = shuffled.slice(0,8);
+  // resolver y elegir ganadores al azar ronda por ronda
+  state.picks = {};
+  const slots = thirdSlots();
+  const resolved = {};
+  for(const m of BRACKET){
+    const a = srcTeam(m.a, resolved, slots);
+    const b = srcTeam(m.b, resolved, slots);
+    let win=null;
+    if(a && b) win = Math.random()<0.5 ? a : b;
+    else if(a) win=a; else if(b) win=b;
+    if(win) state.picks[m.id]=win;
+    resolved[m.id]={a,b,winner:win};
+  }
+  const before = null;
+  const res = renderAll(); scheduleSave();
+  if(res["FIN"].winner) celebrate();
+});
+
+/* ---------- CONFETTI ---------- */
+let confettiRunning=false;
+function celebrate(){
+  const cv = document.getElementById("confetti");
+  const ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ["#c2ff37","#ffd45e","#43e7ff","#ff5d6c","#ffffff","#9fe61f"];
+  const N=160;
+  const parts = Array.from({length:N},()=>({
+    x: Math.random()*cv.width,
+    y: -20 - Math.random()*cv.height*0.5,
+    r: 4+Math.random()*6,
+    c: colors[Math.floor(Math.random()*colors.length)],
+    vy: 2+Math.random()*3.5,
+    vx: -1.5+Math.random()*3,
+    rot: Math.random()*Math.PI,
+    vr: -0.12+Math.random()*0.24
+  }));
+  const t0 = performance.now();
+  confettiRunning=true;
+  function frame(now){
+    const t = now-t0;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.vy+=0.02;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+      ctx.fillStyle=p.c; ctx.globalAlpha = t>2600 ? Math.max(0,1-(t-2600)/900) : 1;
+      ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);
+      ctx.restore();
+    });
+    if(t<3600){ requestAnimationFrame(frame); }
+    else { ctx.clearRect(0,0,cv.width,cv.height); confettiRunning=false; }
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize", ()=>{ const cv=document.getElementById("confetti"); cv.width=innerWidth; cv.height=innerHeight; });
+
+/* ---------- INICIO ---------- */
+(async function init(){
+  await loadState();
+  renderAll();
+  doSave();
+})();
+</script>
+</body>
+</html>
